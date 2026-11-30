@@ -308,3 +308,21 @@ h1 em,h2 em,h3 em{letter-spacing:-.01em!important}
 .slider-dots{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);z-index:10;display:flex;align-items:center;gap:10px;padding:6px 14px;background:rgba(49,26,32,.45);border-radius:20px;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
 .slider-dot{width:11px;height:11px;border-radius:50%;border:1.5px solid #fff;background:transparent;padding:0;cursor:pointer;transition:all .3s ease}
 .slider-dot.active{background:var(--gold,#c68a2d);border-color:var(--gold,#c68a2d);width:26px;border-radius:6px}
+
+/* ---- SEO page link strip above the footer (sliding rows of card divisions) ---- */
+.seo-strip{background:#2a1118;border-top:1px solid #4b2a36;padding:44px 0 30px;overflow:hidden}
+.seo-strip-head{text-align:center;margin-bottom:22px}
+.seo-strip-head .eyebrow{color:#d9a45c}
+.seo-strip-head h2{color:#fff8f2;font-size:clamp(20px,2.3vw,30px);margin:8px 0 0}
+.seo-row{position:relative;padding:7px 0;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}
+.seo-row.seo-dup{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.seo-track{display:flex;width:max-content}
+.seo-row.seo-dup .seo-track{animation:seo-slide 62s linear infinite}
+.seo-row.seo-dup.rev .seo-track{animation-duration:78s;animation-direction:reverse}
+.seo-row.seo-dup:hover .seo-track,.seo-row.seo-dup:focus-within .seo-track{animation-play-state:paused}
+@keyframes seo-slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.seo-card{flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;margin-right:12px;padding:11px 18px;border:1px solid #5b3341;border-radius:40px;background:#381d26;color:#f0dde3;font-size:13px;font-weight:600;white-space:nowrap}
+.seo-card:before{content:'\2726';color:#d9a45c;font-size:11px}
+.seo-card:hover{background:#651d2a;border-color:#c68a2d;color:#fff}
+@media(prefers-reduced-motion:reduce){.seo-row.seo-dup .seo-track{animation:none}.seo-row.seo-dup{overflow-x:auto}}
+@media(max-width:620px){.seo-strip{padding:34px 0 22px}.seo-card{font-size:12px;padding:9px 14px;margin-right:9px}.seo-row.seo-dup .seo-track{animation-duration:46s}.seo-row.seo-dup.rev .seo-track{animation-duration:58s}}

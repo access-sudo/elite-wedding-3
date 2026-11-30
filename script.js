@@ -91,3 +91,38 @@ var rt=sec.querySelector('.rv-rate b');if(rt&&d.rating)rt.textContent=d.rating.t
 bind();go(0);auto()}).catch(function(){})})();
 (function(){var t=document.querySelector('#enq-message'),c=document.querySelector('.eq-count');if(t&&c)t.addEventListener('input',function(){c.textContent=t.value.length+' / 500'})})();
 (function(){var p=document.querySelector('.process');if(!p)return;p.classList.add('dd-ready');var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){p.classList.add('dd-in');io.disconnect()}})},{threshold:.3});io.observe(p)})();
+
+/* ---- SEO page link strip: seamless sliding rows, injected above the footer on every page ---- */
+(function(){
+  var SLUGS=['wedding-planners-in-delhi','wedding-companies-in-delhi','wedding-planners-in-agra','wedding-planning-company-in-agra','best-wedding-planners-in-agra','destination-wedding-planners-in-delhi','destination-wedding-planners-in-agra','destination-wedding-planners-in-india','destination-wedding-planner','luxury-wedding-planners-in-delhi','luxury-wedding-planners-in-agra','luxury-wedding-planners-in-india','best-wedding-planners-in-delhi','best-wedding-planners-in-india','best-wedding-planning-company-in-delhi','best-wedding-planning-company-in-agra','top-wedding-planners-in-delhi','top-wedding-planners-in-agra','top-wedding-planners-in-india','professional-wedding-planners-in-delhi','professional-wedding-planners-in-agra','wedding-planning-company-in-delhi','wedding-companies-in-agra','wedding-organisers-in-delhi','wedding-organisers-in-agra','wedding-planners-in-india','wedding-planning-companies-in-india','wedding-management-companies-in-india','wedding-event-company','wedding-services-near-me'];
+  function label(s){return s.split('-').map(function(w){return w==='in'?w:w.charAt(0).toUpperCase()+w.slice(1)}).join(' ')}
+  function base(){var d=location.pathname.replace(/[^/]*$/,'');return d.replace(/(?:seo%20pages|seo pages|blog|services)\/$/i,'')}
+  function card(slug,b){var a=document.createElement('a');a.className='seo-card';a.href=b+'Seo%20Pages/'+slug+'.html';a.textContent=label(slug);return a}
+  function build(){
+    var b=base(),sec=document.createElement('section');
+    sec.className='seo-strip';sec.setAttribute('aria-label','Popular wedding planning searches');
+    sec.innerHTML='<div class="wrap seo-strip-head"><span class="eyebrow">Explore</span><h2>Popular Wedding Planning Searches</h2></div><div class="seo-row"><div class="seo-track"></div></div><div class="seo-row rev"><div class="seo-track"></div></div>';
+    var tracks=sec.querySelectorAll('.seo-track'),half=Math.ceil(SLUGS.length/2);
+    SLUGS.forEach(function(s,i){tracks[i<half?0:1].appendChild(card(s,b))});
+    return sec
+  }
+  function loop(row){
+    var t=row.querySelector('.seo-track');
+    if(!t||row.classList.contains('seo-dup'))return;
+    var kids=[].slice.call(t.children);
+    if(!kids.length)return;
+    kids.forEach(function(n){var c=n.cloneNode(true);c.setAttribute('aria-hidden','true');c.setAttribute('tabindex','-1');t.appendChild(c)});
+    row.classList.add('seo-dup')
+  }
+  function init(){
+    var strip=document.querySelector('.seo-strip');
+    if(!strip){
+      var ft=document.querySelector('footer.foot');
+      if(!ft)return;
+      strip=build();
+      ft.parentNode.insertBefore(strip,ft)
+    }
+    [].forEach.call(strip.querySelectorAll('.seo-row'),loop)
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()
+})();
