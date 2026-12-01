@@ -97,7 +97,8 @@ bind();go(0);auto()}).catch(function(){})})();
   var SLUGS=['wedding-planners-in-delhi','wedding-companies-in-delhi','wedding-planners-in-agra','wedding-planning-company-in-agra','best-wedding-planners-in-agra','destination-wedding-planners-in-delhi','destination-wedding-planners-in-agra','destination-wedding-planners-in-india','destination-wedding-planner','luxury-wedding-planners-in-delhi','luxury-wedding-planners-in-agra','luxury-wedding-planners-in-india','best-wedding-planners-in-delhi','best-wedding-planners-in-india','best-wedding-planning-company-in-delhi','best-wedding-planning-company-in-agra','top-wedding-planners-in-delhi','top-wedding-planners-in-agra','top-wedding-planners-in-india','professional-wedding-planners-in-delhi','professional-wedding-planners-in-agra','wedding-planning-company-in-delhi','wedding-companies-in-agra','wedding-organisers-in-delhi','wedding-organisers-in-agra','wedding-planners-in-india','wedding-planning-companies-in-india','wedding-management-companies-in-india','wedding-event-company','wedding-services-near-me'];
   function label(s){return s.split('-').map(function(w){return w==='in'?w:w.charAt(0).toUpperCase()+w.slice(1)}).join(' ')}
   function base(){var d=location.pathname.replace(/[^/]*$/,'');return d.replace(/(?:seo%20pages|seo pages|blog|services)\/$/i,'')}
-  function card(slug,b){var a=document.createElement('a');a.className='seo-card';a.href=b+'Seo%20Pages/'+slug+'.html';a.textContent=label(slug);return a}
+  var ROOT_SLUGS={'wedding-planners-in-agra':1,'best-wedding-planners-in-agra':1,'wedding-planning-company-in-agra':1};
+  function card(slug,b){var a=document.createElement('a');a.className='seo-card';a.href=b+(ROOT_SLUGS[slug]?'':'Seo%20Pages/')+slug+'.html';a.textContent=label(slug);return a}
   function build(){
     var b=base(),sec=document.createElement('section');
     sec.className='seo-strip';sec.setAttribute('aria-label','Popular wedding planning searches');
